@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollie AI ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #fff5f8;
+  color: #765765;
+}
+
+header {
+  padding: 22px;
+  text-align: center;
+  background: #f8dce8;
+  border-bottom: 1px solid #efd0dc;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  color: #b56e8e;
+}
+
+header p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+main {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 25px;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  color: #b56e8e;
+}
+
+.chat {
+  background: white;
+  border: 1px solid #f0d5e0;
+  border-radius: 20px;
+  padding: 20px;
+  min-height: 280px;
+  box-shadow: 0 8px 25px #e8cbd6;
+}
+
+.message {
+  background: #fceaf1;
+  border-radius: 15px;
+  padding: 13px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e8c5d5;
+  border-radius: 20px;
+  outline: none;
+}
+
+button {
+  background: #d995b3;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 13px 20px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 25px;
+  color: #b58b9e;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>୨୧ Dollie AI ୨୧</h1>
+  <p>your little corner of the internet ♡</p>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>Hiii, pretty girl! 🎀</h2>
+    <p>I'm Dollie. What's on your mind today?</p>
+  </section>
+
+  <section class="chat" id="chat">
+    <div class="message">
+      <strong>Dollie ♡</strong><br>
+      Welcome to my world! I'm so happy you're here.
+    </div>
+  </section>
+
+  <div class="input-area">
+    <input id="userInput" placeholder="Tell Dollie something...">
+    <button onclick="sendMessage()">Send ♡</button>
+  </div>
+</main>
+
+<footer>
+  made with love ♡ dollie AI
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const chat = document.getElementById("chat");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message";
+  userMessage.textContent = "You: " + message;
+  chat.appendChild(userMessage);
+
+  const reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent = "Dollie ♡: I hear you! I'm still learning how to chat. More magic coming soon!";
+  chat.appendChild(reply);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
