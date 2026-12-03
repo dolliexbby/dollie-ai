@@ -5,154 +5,261 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dollie AI ♡</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Georgia, serif;
-  background: #fff5f8;
-  color: #765765;
-}
-
-header {
-  padding: 22px;
-  text-align: center;
-  background: #f8dce8;
-  border-bottom: 1px solid #efd0dc;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 32px;
-  color: #b56e8e;
-}
-
-header p {
-  margin-bottom: 0;
-  font-size: 13px;
-}
-
-main {
-  max-width: 650px;
-  margin: 50px auto;
-  padding: 25px;
-}
-
-.welcome {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.welcome h2 {
-  font-size: 27px;
-  color: #b56e8e;
-}
-
-.chat {
-  background: white;
-  border: 1px solid #f0d5e0;
-  border-radius: 20px;
-  padding: 20px;
-  min-height: 280px;
-  box-shadow: 0 8px 25px #e8cbd6;
-}
-
-.message {
-  background: #fceaf1;
-  border-radius: 15px;
-  padding: 13px;
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-.input-area {
-  display: flex;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 14px;
-  border: 1px solid #e8c5d5;
-  border-radius: 20px;
-  outline: none;
-}
-
-button {
-  background: #d995b3;
-  color: white;
-  border: none;
-  border-radius: 20px;
-  padding: 13px 20px;
-  cursor: pointer;
-}
-
-footer {
-  text-align: center;
-  font-size: 12px;
-  padding: 25px;
-  color: #b58b9e;
+*{box-sizing:border-box}
+body{margin:0;background:#fff7fa;color:#765968;font-family:Georgia,serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#f8e5ed;padding:22px 16px;display:flex;flex-direction:column;gap:16px;border-right:1px solid #efd5df}
+.logo{font-size:25px;color:#b66e90;text-align:center;margin:8px 0 20px}
+.new,.navbtn{border:0;border-radius:13px;padding:12px;text-align:left;background:#fff8fb;color:#95647b}
+.new{background:#cf91ad;color:white;text-align:center}
+.navbtn.active,.navbtn:hover{background:#eac5d5}
+.section-label{font-size:11px;letter-spacing:2px;color:#ad8398;margin:12px 5px 0}
+#chatList{display:flex;flex-direction:column;gap:6px}
+.chatlink{border:0;background:transparent;text-align:left;padding:9px;color:#805e70;border-radius:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chatlink.active{background:#f4d6e3}
+.profile{margin-top:auto;background:#fff8fb;padding:13px;border-radius:15px;font-size:13px}
+main{flex:1;min-width:0;padding:26px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h2{color:#b66e90;font-weight:normal}
+.pill{background:#f4dce6;padding:8px 13px;border-radius:20px;font-size:12px}
+.page{display:none;max-width:850px;margin:35px auto}
+.page.active{display:block}
+.welcome{text-align:center;margin:35px 0}
+.welcome h1{font-size:36px;color:#b66e90;font-weight:normal}
+.welcome p{color:#a38493}
+.chatbox{background:white;border:1px solid #f0dce5;border-radius:22px;padding:20px;min-height:310px;box-shadow:0 8px 25px #efdce4}
+.messages{height:330px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.message{max-width:85%;padding:13px 16px;border-radius:17px;background:#fbeaf1;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user{align-self:flex-end;background:#e9c6d7}
+.message.bot{align-self:flex-start}
+.composer{display:flex;gap:9px;margin-top:15px}
+.composer input{flex:1;min-width:0;border:1px solid #edcfdd;border-radius:20px;padding:14px;outline:none}
+.send{border:0;border-radius:20px;background:#cf91ad;color:white;padding:12px 20px}
+.note{text-align:center;font-size:11px;color:#b292a2;margin-top:13px}
+.panel{background:white;border:1px solid #f0dce5;padding:22px;border-radius:20px;margin-top:20px}
+.panel h2{color:#b66e90;font-weight:normal}
+.field{width:100%;padding:13px;border:1px solid #e9ceda;border-radius:12px;margin:8px 0 16px;background:#fffafd;color:#765968}
+textarea.field{min-height:100px;resize:vertical}
+.action{background:#cf91ad;color:white;border:0;padding:11px 17px;border-radius:12px}
+.secondary{background:#f5e4eb;color:#94647b}
+.item{background:#fff5f9;border:1px solid #f2dce6;padding:12px;border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;gap:8px}
+.small{font-size:12px;color:#a78b9a}
+@media(max-width:650px){
+ .sidebar{width:75px;padding:12px 7px}
+ .logo{font-size:16px}
+ .navbtn{font-size:0;text-align:center;padding:13px 3px}
+ .navbtn span{font-size:19px}
+ .new{font-size:0;padding:12px 3px}
+ .new span{font-size:18px}
+ .section-label,#chatList,.profile{display:none}
+ main{padding:14px}
+ .welcome h1{font-size:28px}
+ .messages{height:300px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>୨୧ Dollie AI ୨୧</h1>
-  <p>your little corner of the internet ♡</p>
-</header>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">୨୧ Dollie ♡</div>
+<button class="new" onclick="newChat()"><span>＋ New chat</span></button>
+<div class="section-label">YOUR SPACE</div>
+<button class="navbtn active" onclick="showPage('home',this)"><span>♡</span> Home</button>
+<button class="navbtn" onclick="showPage('memory',this)"><span>🧠</span> Memory</button>
+<button class="navbtn" onclick="showPage('personality',this)"><span>🎀</span> Personality</button>
+<button class="navbtn" onclick="showPage('settings',this)"><span>⚙</span> Settings</button>
+<div class="section-label">RECENT CHATS</div>
+<div id="chatList"></div>
+<div class="profile">🎀 <strong>Dollie AI</strong><br><span class="small">your little corner of the internet</span></div>
+</aside>
 
 <main>
-  <section class="welcome">
-    <h2>Hiii, pretty girl! 🎀</h2>
-    <p>I'm Dollie. What's on your mind today?</p>
-  </section>
+<div class="top">
+<h2 id="pageTitle">Welcome back ♡</h2>
+<span class="pill">୨୧ Dollie 2.0</span>
+</div>
 
-  <section class="chat" id="chat">
-    <div class="message">
-      <strong>Dollie ♡</strong><br>
-      Welcome to my world! I'm so happy you're here.
-    </div>
-  </section>
+<section id="home" class="page active">
+<div class="welcome">
+<h1>Hiii, pretty girl! 🎀</h1>
+<p>Your little corner of the internet. What's on your mind?</p>
+</div>
+<div class="chatbox">
+<div id="messages" class="messages"></div>
+<div class="composer">
+<input id="userInput" placeholder="Tell Dollie something..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="send" onclick="sendMessage()">Send ♡</button>
+</div>
+<div class="note">Dollie is growing. Real AI responses are coming soon ♡</div>
+</div>
+</section>
 
-  <div class="input-area">
-    <input id="userInput" placeholder="Tell Dollie something...">
-    <button onclick="sendMessage()">Send ♡</button>
-  </div>
+<section id="memory" class="page">
+<h1>My little memory book 🧠</h1>
+<p class="small">Save things you want to keep in this browser.</p>
+<div class="panel">
+<h2>Add a memory ♡</h2>
+<textarea id="memoryInput" class="field" placeholder="Something Dollie should remember..."></textarea>
+<button class="action" onclick="addMemory()">Save memory</button>
+</div>
+<div class="panel">
+<h2>Saved memories</h2>
+<div id="memoryList"></div>
+</div>
+</section>
+
+<section id="personality" class="page">
+<h1>Dollie's personality 🎀</h1>
+<div class="panel">
+<label>How should Dollie talk?</label>
+<select id="tone" class="field">
+<option>Sweet and friendly</option>
+<option>Funny and playful</option>
+<option>Calm and comforting</option>
+<option>Smart and direct</option>
+</select>
+<label>Choose her vibe</label>
+<select id="vibe" class="field">
+<option>Pink coquette princess</option>
+<option>Soft and dreamy</option>
+<option>Confident bestie</option>
+<option>Minimal and elegant</option>
+</select>
+<label>Her introduction</label>
+<input id="intro" class="field" placeholder="Hiii, pretty girl!">
+<button class="action" onclick="savePersonality()">Save personality ♡</button>
+<p id="personalityStatus" class="small"></p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h1>Settings ⚙</h1>
+<div class="panel">
+<h2>Your Dollie space</h2>
+<label>Your name</label>
+<input id="nickname" class="field" placeholder="What should Dollie call you?">
+<button class="action" onclick="saveName()">Save name</button>
+</div>
+<div class="panel">
+<h2>Data</h2>
+<p class="small">Your chats and memories are stored in this browser on this device.</p>
+<button class="action secondary" onclick="exportData()">Export my data</button>
+<button class="action secondary" onclick="clearChats()">Clear chat history</button>
+</div>
+</section>
 </main>
-
-<footer>
-  made with love ♡ dollie AI
-</footer>
+</div>
 
 <script>
-function sendMessage() {
-  const input = document.getElementById("userInput");
-  const chat = document.getElementById("chat");
-  const message = input.value.trim();
+const get=(key,fallback)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));
+const put=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let chats=get('dollie_chats',[]);
+let current=get('dollie_current',null);
+let memories=get('dollie_memories',[]);
+let personality=get('dollie_personality',{tone:'Sweet and friendly',vibe:'Pink coquette princess',intro:'Hiii, pretty girl!'});
+let nickname=localStorage.getItem('dollie_name')||'';
 
-  if (!message) return;
-
-  const userMessage = document.createElement("div");
-  userMessage.className = "message";
-  userMessage.textContent = "You: " + message;
-  chat.appendChild(userMessage);
-
-  const reply = document.createElement("div");
-  reply.className = "message";
-  reply.textContent = "Dollie ♡: I hear you! I'm still learning how to chat. More magic coming soon!";
-  chat.appendChild(reply);
-
-  input.value = "";
+function newChat(){
+ const chat={id:Date.now(),title:'New conversation',messages:[]};
+ chats.unshift(chat);current=chat.id;saveChats();render();
+ showPage('home',document.querySelector('.navbtn'));
 }
+function saveChats(){put('dollie_chats',chats);put('dollie_current',current)}
+function activeChat(){
+ let chat=chats.find(c=>c.id===current);
+ if(!chat){newChat();chat=chats.find(c=>c.id===current)}
+ return chat;
+}
+function render(){
+ if(!chats.length){const chat={id:Date.now(),title:'New conversation',messages:[]};chats.push(chat);current=chat.id}
+ if(!current||!chats.some(c=>c.id===current))current=chats[0].id;
+ const chat=activeChat();
+ document.getElementById('messages').innerHTML='';
+ chat.messages.forEach(m=>addBubble(m.text,m.role,false));
+ document.getElementById('chatList').innerHTML='';
+ chats.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='chatlink'+(c.id===current?' active':'');
+  b.textContent='♡ '+c.title;
+  b.onclick=()=>{current=c.id;saveChats();render()};
+  document.getElementById('chatList').appendChild(b);
+ });
+ saveChats();renderMemories();
+}
+function addBubble(text,role,save=true){
+ const el=document.createElement('div');
+ el.className='message '+(role==='user'?'user':'bot');
+ el.textContent=text;
+ document.getElementById('messages').appendChild(el);
+ document.getElementById('messages').scrollTop=999999;
+}
+function sendMessage(){
+ const input=document.getElementById('userInput');
+ const text=input.value.trim();if(!text)return;
+ const chat=activeChat();
+ chat.messages.push({role:'user',text});
+ if(chat.title==='New conversation')chat.title=text.slice(0,24);
+ addBubble(text,'user');
+ input.value='';saveChats();render();
+}
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ document.getElementById('pageTitle').textContent=({
+ home:'Welcome back ♡',memory:'Memory book ♡',
+ personality:'Dollie personality ♡',settings:'Your settings ♡'
+ })[id];
+ if(id==='memory')renderMemories();
+}
+function addMemory(){
+ const input=document.getElementById('memoryInput');
+ const value=input.value.trim();if(!value)return;
+ memories.push({id:Date.now(),text:value});put('dollie_memories',memories);
+ input.value='';renderMemories();
+}
+function renderMemories(){
+ const list=document.getElementById('memoryList');if(!list)return;
+ list.innerHTML='';
+ if(!memories.length){list.textContent='Your memory book is waiting for its first entry ♡';return}
+ memories.forEach(m=>{
+  const row=document.createElement('div');row.className='item';
+  const span=document.createElement('span');span.textContent=m.text;
+  const del=document.createElement('button');del.textContent='×';del.className='action secondary';
+  del.onclick=()=>{memories=memories.filter(x=>x.id!==m.id);put('dollie_memories',memories);renderMemories()};
+  row.append(span,del);list.appendChild(row);
+ });
+}
+function savePersonality(){
+ personality={tone:document.getElementById('tone').value,vibe:document.getElementById('vibe').value,intro:document.getElementById('intro').value};
+ put('dollie_personality',personality);
+ document.getElementById('personalityStatus').textContent='Saved! Dollie’s preferences are updated ♡';
+}
+function saveName(){
+ nickname=document.getElementById('nickname').value.trim();
+ localStorage.setItem('dollie_name',nickname);
+ alert('Your name has been saved ♡');
+}
+function clearChats(){
+ if(!confirm('Clear all conversations?'))return;
+ chats=[];current=null;saveChats();render();
+}
+function exportData(){
+ const data={chats,memories,personality,nickname};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='dollie-data.json';a.click();
+ URL.revokeObjectURL(url);
+}
+document.getElementById('tone').value=personality.tone;
+document.getElementById('vibe').value=personality.vibe;
+document.getElementById('intro').value=personality.intro;
+document.getElementById('nickname').value=nickname;
+render();
 </script>
-
 </body>
 </html>
